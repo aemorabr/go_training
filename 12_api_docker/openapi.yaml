@@ -1,0 +1,85 @@
+openapi: 3.0.0
+info:
+  title: Simple Messages API
+  version: 1.0.0
+paths:
+  /messages:
+    get:
+      summary: List messages
+      responses:
+        '200':
+          description: A JSON array of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StoredMsg'
+    post:
+      summary: Create a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Msg'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredMsg'
+  /messages/{id}:
+    get:
+      summary: Get a message by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredMsg'
+        '404':
+          description: Not found
+    put:
+      summary: Update a message
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Msg'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredMsg'
+components:
+  schemas:
+    Msg:
+      type: object
+      properties:
+        message:
+          type: string
+    StoredMsg:
+      type: object
+      properties:
+        id:
+          type: integer
+        message:
+          type: string
